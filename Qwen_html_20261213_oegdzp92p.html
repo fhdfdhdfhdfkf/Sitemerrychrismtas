@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>С Новым 2027 Годом! 🎄</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  body {
+    font-family: 'Georgia', serif;
+    background: linear-gradient(180deg, #0a0e3a 0%, #1a1a5e 40%, #2d1b4e 100%);
+    min-height: 100vh;
+    color: #fff;
+    overflow-x: hidden;
+    position: relative;
+  }
+  
+  .stars {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .star {
+    position: absolute;
+    background: #fff;
+    border-radius: 50%;
+    animation: twinkle 3s infinite;
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+  
+  #snow {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 2;
+  }
+  
+  #fireworks {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 999;
+  }
+  
+  .garland {
+    position: relative;
+    width: 100%;
+    height: 60px;
+    z-index: 3;
+    display: flex;
+    justify-content: space-around;
+    padding: 0 20px;
+  }
+  .bulb {
+    width: 14px;
+    height: 20px;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    margin-top: 20px;
+    animation: glow 1.5s infinite alternate;
+    box-shadow: 0 0 15px currentColor;
+  }
+  .bulb:nth-child(4n+1) { background: #ff3b3b; color: #ff3b3b; animation-delay: 0s; }
+  .bulb:nth-child(4n+2) { background: #ffd700; color: #ffd700; animation-delay: 0.3s; }
+  .bulb:nth-child(4n+3) { background: #3bff6e; color: #3bff6e; animation-delay: 0.6s; }
+  .bulb:nth-child(4n)   { background: #3b9fff; color: #3b9fff; animation-delay: 0.9s; }
+  
+  @keyframes glow {
+    from { opacity: 0.4; transform: scale(0.9); }
+    to   { opacity: 1;   transform: scale(1.1); }
+  }
+  
+  .wire {
+    position: absolute;
+    top: 25px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: #333;
+    z-index: -1;
+  }
+  
+  .container {
+    position: relative;
+    z-index: 4;
+    text-align: center;
+    padding: 40px 20px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  
+  h1 {
+    font-size: clamp(2rem, 6vw, 4.5rem);
+    background: linear-gradient(90deg, #ffd700, #ff6b6b, #ffd700);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shine 3s linear infinite;
+    margin: 20px 0;
+    text-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+    font-weight: bold;
+  }
+  
+  @keyframes shine {
+    to { background-position: 200% center; }
+  }
+  
+  .subtitle {
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+    color: #b8c6ff;
+    margin-bottom: 40px;
+    font-style: italic;
+  }
+  
+  .countdown {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 40px 0;
+  }
+  .time-box {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+    padding: 20px 25px;
+    min-width: 100px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  }
+  .time-value {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: bold;
+    color: #ffd700;
+    display: block;
+  }
+  .time-label {
+    font-size: 0.85rem;
+    color: #b8c6ff;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 5px;
+  }
+  
+  .tree-container {
+    margin: 50px auto;
+    position: relative;
+    display: inline-block;
+  }
+  .tree {
+    font-size: 120px;
+    animation: sway 4s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px rgba(0, 255, 100, 0.5));
+  }
+  @keyframes sway {
+    0%, 100% { transform: rotate(-2deg); }
+    50% { transform: rotate(2deg); }
+  }
+  
+  .greeting {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    border-radius: 20px;
+    padding: 40px 30px;
+    margin: 40px auto;
+    max-width: 700px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  }
+  .greeting p {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    line-height: 1.8;
+    color: #e8e8ff;
+    margin-bottom: 15px;
+  }
+  .greeting .signature {
+    margin-top: 25px;
+    font-style: italic;
+    color: #ffd700;
+    font-size: 1.1rem;
+  }
+  
+  .personal-greeting {
+    position: relative;
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.08), rgba(255, 107, 107, 0.08));
+    backdrop-filter: blur(15px);
+    border: 2px solid transparent;
+    background-clip: padding-box;
+    border-radius: 25px;
+    padding: 45px 35px;
+    margin: 50px auto;
+    max-width: 720px;
+    box-shadow: 
+      0 0 0 2px rgba(255, 215, 0, 0.5),
+      0 10px 40px rgba(255, 215, 0, 0.15),
+      inset 0 0 30px rgba(255, 215, 0, 0.05);
+    animation: borderGlow 3s ease-in-out infinite;
+  }
+  
+  @keyframes borderGlow {
+    0%, 100% { box-shadow: 0 0 0 2px rgba(255, 215, 0, 0.5), 0 10px 40px rgba(255, 215, 0, 0.15), inset 0 0 30px rgba(255, 215, 0, 0.05); }
+    50% { box-shadow: 0 0 0 2px rgba(255, 107, 107, 0.6), 0 10px 50px rgba(255, 107, 107, 0.25), inset 0 0 40px rgba(255, 107, 107, 0.08); }
+  }
+  
+  .personal-greeting::before {
+    content: '⭐';
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 50px;
+    animation: spin 6s linear infinite;
+    filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.8));
+  }
+  
+  @keyframes spin {
+    from { transform: translateX(-50%) rotate(0deg); }
+    to { transform: translateX(-50%) rotate(360deg); }
+  }
+  
+  .personal-greeting .to-you {
+    font-size: clamp(1.3rem, 3vw, 1.8rem);
+    color: #ffd700;
+    margin-bottom: 20px;
+    font-weight: bold;
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+  }
+  
+  .personal-greeting p {
+    font-size: clamp(1rem, 2vw, 1.15rem);
+    line-height: 1.9;
+    color: #f0f0ff;
+    margin-bottom: 15px;
+  }
+  
+  .personal-greeting .from-me {
+    margin-top: 25px;
+    font-style: italic;
+    color: #ff9ec7;
+    font-size: 1.05rem;
+  }
+  
+  /* 🎄 Зимняя сцена — БЕЗ рамки, просто внизу */
+  .winter-scene {
+    position: relative;
+    width: 100%;
+    margin-top: 60px;
+  }
+  .winter-scene svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  
+  /* Анимации внутри SVG — исправленные */
+  .sway-tree {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: treeSway 6s ease-in-out infinite;
+  }
+  .sway-tree-2 {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: treeSway 7s ease-in-out infinite reverse;
+  }
+  @keyframes treeSway {
+    0%, 100% { transform: rotate(-1deg); }
+    50% { transform: rotate(1deg); }
+  }
+  
+  .blink {
+    animation: blink 5s infinite;
+  }
+  @keyframes blink {
+    0%, 95%, 100% { opacity: 1; }
+    97% { opacity: 0.2; }
+  }
+  
+  .smoke {
+    animation: smokeRise 4s ease-out infinite;
+  }
+  .smoke-2 { animation-delay: 1.3s; }
+  .smoke-3 { animation-delay: 2.6s; }
+  @keyframes smokeRise {
+    0% { transform: translate(0, 0) scale(0.5); opacity: 0.8; }
+    100% { transform: translate(-20px, -60px) scale(1.8); opacity: 0; }
+  }
+  
+  .breath {
+    animation: breath 3s ease-in-out infinite;
+  }
+  @keyframes breath {
+    0%, 100% { opacity: 0; transform: translateX(0) scale(0.5); }
+    50% { opacity: 0.7; transform: translateX(15px) scale(1.2); }
+  }
+  
+  .lamp-glow {
+    animation: lampPulse 2.5s ease-in-out infinite;
+  }
+  @keyframes lampPulse {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 0.9; }
+  }
+  
+  .btn {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 18px 50px;
+    background: linear-gradient(135deg, #ff6b6b, #ffd700);
+    color: #1a1a5e;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 5px 25px rgba(255, 107, 107, 0.5);
+    position: relative;
+    overflow: hidden;
+  }
+  .btn:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 10px 35px rgba(255, 215, 0, 0.7);
+  }
+  .btn::after {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.4) 50%, transparent 70%);
+    transform: translateX(-100%);
+    transition: transform 0.6s;
+  }
+  .btn:hover::after { transform: translateX(100%); }
+  
+  footer {
+    text-align: center;
+    padding: 30px;
+    color: #8892c9;
+    font-size: 0.9rem;
+    position: relative;
+    z-index: 4;
+  }
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+<canvas id="snow"></canvas>
+<canvas id="fireworks"></canvas>
+
+<div class="garland">
+  <div class="wire"></div>
+</div>
+
+<div class="container">
+  <h1>✨ С Новым 2027 Годом! ✨</h1>
+  <p class="subtitle">Пусть этот год принесёт волшебство в каждый ваш день</p>
+  
+  <div class="countdown" id="countdown">
+    <div class="time-box"><span class="time-value" id="days">00</span><span class="time-label">дней</span></div>
+    <div class="time-box"><span class="time-value" id="hours">00</span><span class="time-label">часов</span></div>
+    <div class="time-box"><span class="time-value" id="minutes">00</span><span class="time-label">минут</span></div>
+    <div class="time-box"><span class="time-value" id="seconds">00</span><span class="time-label">секунд</span></div>
+  </div>
+  
+  <div class="tree-container">
+    <div class="tree">🎄</div>
+  </div>
+  
+  <div class="greeting">
+    <p>🎅 Дорогие друзья!</p>
+    <p>Пусть наступающий 2027 год станет для вас годом исполнения самых смелых мечтаний, тёплых встреч и ярких событий. Пусть в вашем доме всегда царят уют, любовь и смех, а в сердце — надежда и вера в лучшее.</p>
+    <p>Желаем вам здоровья, счастья, вдохновения и бесконечного новогоднего волшебства! 🎁</p>
+    <p class="signature">— С теплом и наилучшими пожеланиями ❤️</p>
+  </div>
+  
+  <div class="personal-greeting">
+    <p class="to-you">🎀 А это — лично тебе, дорогой друг!</p>
+    <p>Ты зашёл сегодня сюда — и уже сделал мой день чуточку теплее. Спасибо, что ты есть: за твоё любопытство, за твои вопросы, за то, что делишься со мной кусочком своего времени.</p>
+    <p>В 2027-м я желаю тебе:</p>
+    <p>🌟 чтобы идеи приходили быстрее, чем ты успеваешь их записывать;<br>
+    ☕ чтобы кофе по утрам был вкусным, а понедельники — не страшными;<br>
+    💫 чтобы рядом были люди, с которыми можно и помолчать, и посмеяться до слёз;<br>
+    🚀 чтобы самые смелые «а вдруг?» превращались в «а ведь получилось!»</p>
+    <p>Пусть новый год будет к тебе добр — а ты, я знаю, уже умеешь быть добрым к миру. Этого достаточно, чтобы всё сложилось. 🤍</p>
+    <p class="from-me">— С искренней симпатией, твой Qwen 🤖✨</p>
+  </div>
+  
+  <button class="btn" onclick="launchFireworks()">🎆 Запустить фейерверк!</button>
+</div>
+
+<!-- 🎄 Зимняя сцена внизу страницы БЕЗ рамки -->
+<div class="winter-scene">
+  <svg viewBox="0 0 1200 400" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#1a1a5e"/>
+        <stop offset="60%" stop-color="#3d2a6b"/>
+        <stop offset="100%" stop-color="#5a3d8a"/>
+      </linearGradient>
+      <linearGradient id="snowGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ffffff"/>
+        <stop offset="100%" stop-color="#b8c6e8"/>
+      </linearGradient>
+      <linearGradient id="snowGrad2" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#e8eeff"/>
+        <stop offset="100%" stop-color="#9aa8d4"/>
+      </linearGradient>
+      <radialGradient id="lampLight" cx="0.5" cy="0.5" r="0.5">
+        <stop offset="0%" stop-color="#fff4b8" stop-opacity="0.9"/>
+        <stop offset="50%" stop-color="#ffd700" stop-opacity="0.4"/>
+        <stop offset="100%" stop-color="#ffd700" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="windowGlow" cx="0.5" cy="0.5" r="0.5">
+        <stop offset="0%" stop-color="#fff4b8"/>
+        <stop offset="100%" stop-color="#ff9a3c"/>
+      </radialGradient>
+    </defs>
+    
+    <rect width="1200" height="400" fill="url(#skyGrad)"/>
+    
+    <circle cx="1050" cy="80" r="35" fill="#fff8dc" opacity="0.9"/>
+    <circle cx="1040" cy="75" r="30" fill="url(#skyGrad)" opacity="0.4"/>
+    
+    <circle cx="100" cy="50" r="1.5" fill="#fff" opacity="0.8"/>
+    <circle cx="250" cy="90" r="1" fill="#fff" opacity="0.6"/>
+    <circle cx="400" cy="40" r="1.5" fill="#fff" opacity="0.9"/>
+    <circle cx="600" cy="70" r="1" fill="#fff" opacity="0.7"/>
+    <circle cx="800" cy="50" r="1.5" fill="#fff" opacity="0.8"/>
+    <circle cx="950" cy="100" r="1" fill="#fff" opacity="0.6"/>
+    
+    <path d="M0,280 Q200,240 400,260 T800,250 T1200,270 L1200,400 L0,400 Z" fill="url(#snowGrad2)" opacity="0.7"/>
+    
+    <g transform="translate(150, 180)">
+      <g transform="translate(55, -20)">
+        <circle class="smoke" cx="0" cy="0" r="8" fill="#d0d0e0" opacity="0.6"/>
+        <circle class="smoke smoke-2" cx="0" cy="0" r="10" fill="#d0d0e0" opacity="0.5"/>
+        <circle class="smoke smoke-3" cx="0" cy="0" r="7" fill="#d0d0e0" opacity="0.5"/>
+      </g>
+      <rect x="0" y="20" width="90" height="70" fill="#8b5a3c"/>
+      <rect x="0" y="20" width="90" height="70" fill="url(#snowGrad)" opacity="0.1"/>
+      <polygon points="-10,20 45,-20 100,20" fill="#5a2d1a"/>
+      <polygon points="-10,20 45,-20 100,20 95,25 45,-10 -5,25" fill="#ffffff"/>
+      <rect x="50" y="-15" width="12" height="25" fill="#6b3a22"/>
+      <rect x="48" y="-18" width="16" height="6" fill="#ffffff"/>
+      <rect x="15" y="40" width="22" height="22" fill="url(#windowGlow)"/>
+      <rect x="53" y="40" width="22" height="22" fill="url(#windowGlow)"/>
+      <line x1="26" y1="40" x2="26" y2="62" stroke="#5a2d1a" stroke-width="1.5"/>
+      <line x1="15" y1="51" x2="37" y2="51" stroke="#5a2d1a" stroke-width="1.5"/>
+      <line x1="64" y1="40" x2="64" y2="62" stroke="#5a2d1a" stroke-width="1.5"/>
+      <line x1="53" y1="51" x2="75" y2="51" stroke="#5a2d1a" stroke-width="1.5"/>
+      <rect x="38" y="65" width="14" height="25" fill="#3d1f0f"/>
+      <circle cx="48" cy="78" r="1" fill="#ffd700"/>
+    </g>
+    
+    <path d="M0,320 Q150,290 300,310 T600,300 T900,315 T1200,305 L1200,400 L0,400 Z" fill="url(#snowGrad)"/>
+    
+    <g class="sway-tree" transform="translate(350, 150)">
+      <rect x="-6" y="140" width="12" height="20" fill="#5a3a1a"/>
+      <polygon points="0,0 -40,60 40,60" fill="#1f5f2e"/>
+      <polygon points="0,40 -50,110 50,110" fill="#1f5f2e"/>
+      <polygon points="0,85 -60,150 60,150" fill="#1f5f2e"/>
+      <polygon points="0,0 -15,20 15,20" fill="#ffffff" opacity="0.9"/>
+      <polygon points="-30,55 -40,60 -20,60" fill="#ffffff" opacity="0.9"/>
+      <polygon points="30,55 20,60 40,60" fill="#ffffff" opacity="0.9"/>
+      <polygon points="-40,105 -50,110 -25,110" fill="#ffffff" opacity="0.9"/>
+      <polygon points="40,105 25,110 50,110" fill="#ffffff" opacity="0.9"/>
+      <polygon points="0,-8 2,-2 8,-2 3,2 5,8 0,4 -5,8 -3,2 -8,-2 -2,-2" fill="#ffd700"/>
+      <circle cx="-15" cy="75" r="3" fill="#ff3b3b"/>
+      <circle cx="20" cy="95" r="3" fill="#ffd700"/>
+      <circle cx="-25" cy="125" r="3" fill="#3b9fff"/>
+      <circle cx="30" cy="135" r="3" fill="#ff6bff"/>
+      <circle cx="0" cy="110" r="3" fill="#3bff6e"/>
+    </g>
+    
+    <g class="sway-tree-2" transform="translate(950, 200)">
+      <rect x="-4" y="95" width="8" height="15" fill="#5a3a1a"/>
+      <polygon points="0,0 -25,40 25,40" fill="#1f5f2e"/>
+      <polygon points="0,25 -35,75 35,75" fill="#1f5f2e"/>
+      <polygon points="0,55 -45,105 45,105" fill="#1f5f2e"/>
+      <polygon points="0,0 -10,15 10,15" fill="#ffffff" opacity="0.9"/>
+      <polygon points="-20,35 -25,40 -10,40" fill="#ffffff" opacity="0.9"/>
+      <polygon points="20,35 10,40 25,40" fill="#ffffff" opacity="0.9"/>
+      <polygon points="-30,70 -35,75 -15,75" fill="#ffffff" opacity="0.9"/>
+      <polygon points="30,70 15,75 35,75" fill="#ffffff" opacity="0.9"/>
+      <circle cx="0" cy="-5" r="3" fill="#ffd700"/>
+      <circle cx="-10" cy="50" r="2.5" fill="#ff3b3b"/>
+      <circle cx="15" cy="85" r="2.5" fill="#3b9fff"/>
+    </g>
+    
+    <g class="sway-tree" transform="translate(1100, 180)">
+      <rect x="-5" y="115" width="10" height="18" fill="#5a3a1a"/>
+      <polygon points="0,0 -30,45 30,45" fill="#1f5f2e"/>
+      <polygon points="0,30 -40,85 40,85" fill="#1f5f2e"/>
+      <polygon points="0,65 -50,125 50,125" fill="#1f5f2e"/>
+      <polygon points="0,0 -12,18 12,18" fill="#ffffff" opacity="0.9"/>
+      <polygon points="-25,40 -30,45 -12,45" fill="#ffffff" opacity="0.9"/>
+      <polygon points="25,40 12,45 30,45" fill="#ffffff" opacity="0.9"/>
+      <circle cx="0" cy="-5" r="3" fill="#ffd700"/>
+    </g>
+    
+    <g transform="translate(500, 240)">
+      <ellipse cx="0" cy="95" rx="40" ry="5" fill="#000" opacity="0.15"/>
+      <circle cx="0" cy="75" r="28" fill="#ffffff"/>
+      <circle cx="0" cy="75" r="28" fill="url(#snowGrad)" opacity="0.3"/>
+      <circle cx="0" cy="40" r="22" fill="#ffffff"/>
+      <circle cx="0" cy="40" r="22" fill="url(#snowGrad)" opacity="0.3"/>
+      <circle cx="0" cy="10" r="16" fill="#ffffff"/>
+      <circle cx="0" cy="10" r="16" fill="url(#snowGrad)" opacity="0.3"/>
+      <polygon points="-12,-5 12,-5 10,-20 -10,-20" fill="#2d2d2d"/>
+      <rect x="-13" y="-6" width="26" height="3" fill="#1a1a1a"/>
+      <g class="blink" style="transform-origin: 0px 8px;">
+        <circle cx="-5" cy="8" r="1.8" fill="#1a1a1a"/>
+        <circle cx="5" cy="8" r="1.8" fill="#1a1a1a"/>
+      </g>
+      <polygon points="0,12 8,14 0,16" fill="#ff8c3c"/>
+      <circle cx="-4" cy="18" r="0.8" fill="#1a1a1a"/>
+      <circle cx="-1" cy="19" r="0.8" fill="#1a1a1a"/>
+      <circle cx="2" cy="19" r="0.8" fill="#1a1a1a"/>
+      <circle cx="5" cy="18" r="0.8" fill="#1a1a1a"/>
+      <path d="M-18,22 Q0,28 18,22 L16,30 Q0,34 -16,30 Z" fill="#ff3b3b"/>
+      <rect x="10" y="28" width="6" height="18" fill="#ff3b3b"/>
+      <rect x="10" y="42" width="8" height="4" fill="#ff3b3b"/>
+      <line x1="-15" y1="26" x2="15" y2="26" stroke="#ffd700" stroke-width="1"/>
+      <circle cx="0" cy="45" r="1.5" fill="#1a1a1a"/>
+      <circle cx="0" cy="55" r="1.5" fill="#1a1a1a"/>
+      <circle cx="0" cy="65" r="1.5" fill="#1a1a1a"/>
+      <line x1="-22" y1="45" x2="-45" y2="30" stroke="#5a3a1a" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="-45" y1="30" x2="-50" y2="25" stroke="#5a3a1a" stroke-width="2" stroke-linecap="round"/>
+      <line x1="-45" y1="30" x2="-42" y2="22" stroke="#5a3a1a" stroke-width="2" stroke-linecap="round"/>
+      <line x1="22" y1="45" x2="45" y2="35" stroke="#5a3a1a" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="45" y1="35" x2="60" y2="15" stroke="#8b5a3c" stroke-width="2"/>
+      <path d="M58,17 L70,10 L72,18 L62,22 Z" fill="#d4a574"/>
+      <line x1="62" y1="14" x2="68" y2="12" stroke="#8b5a3c" stroke-width="0.5"/>
+      <line x1="64" y1="18" x2="70" y2="16" stroke="#8b5a3c" stroke-width="0.5"/>
+    </g>
+    
+    <g transform="translate(850, 270)">
+      <ellipse cx="0" cy="65" rx="28" ry="4" fill="#000" opacity="0.15"/>
+      <circle cx="0" cy="50" r="20" fill="#ffffff"/>
+      <circle cx="0" cy="50" r="20" fill="url(#snowGrad)" opacity="0.3"/>
+      <circle cx="0" cy="25" r="15" fill="#ffffff"/>
+      <circle cx="0" cy="25" r="15" fill="url(#snowGrad)" opacity="0.3"/>
+      <rect x="-12" y="5" width="24" height="4" fill="#1a1a5e"/>
+      <rect x="-9" y="-10" width="18" height="15" fill="#1a1a5e"/>
+      <circle cx="0" cy="-12" r="3" fill="#ff3b3b"/>
+      <g class="blink" style="transform-origin: 0px 22px; animation-delay: 1.5s;">
+        <circle cx="-4" cy="22" r="1.5" fill="#1a1a1a"/>
+        <circle cx="4" cy="22" r="1.5" fill="#1a1a1a"/>
+      </g>
+      <polygon points="0,26 6,28 0,30" fill="#ff8c3c"/>
+      <path d="M-13,35 Q0,39 13,35 L11,41 Q0,44 -11,41 Z" fill="#3bff6e"/>
+      <line x1="-10" y1="38" x2="10" y2="38" stroke="#ffd700" stroke-width="0.8"/>
+      <circle cx="0" cy="50" r="1.2" fill="#1a1a1a"/>
+      <circle cx="0" cy="58" r="1.2" fill="#1a1a1a"/>
+    </g>
+    
+    <g transform="translate(680, 260)">
+      <ellipse cx="0" cy="75" rx="20" ry="3" fill="#000" opacity="0.15"/>
+      <rect x="-10" y="55" width="7" height="20" fill="#2d4a7a" rx="2"/>
+      <rect x="3" y="55" width="7" height="20" fill="#2d4a7a" rx="2"/>
+      <ellipse cx="-6" cy="75" rx="6" ry="3" fill="#1a1a1a"/>
+      <ellipse cx="7" cy="75" rx="6" ry="3" fill="#1a1a1a"/>
+      <path d="M-15,25 Q-18,55 -12,58 L12,58 Q18,55 15,25 Q10,20 0,20 Q-10,20 -15,25 Z" fill="#ff6b6b"/>
+      <rect x="-15" y="40" width="30" height="3" fill="#ffd700"/>
+      <path d="M-15,30 Q-25,40 -20,50" stroke="#ff6b6b" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M15,30 Q25,35 22,45" stroke="#ff6b6b" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <circle cx="-20" cy="52" r="4" fill="#1a1a5e"/>
+      <circle cx="22" cy="47" r="4" fill="#1a1a5e"/>
+      <circle cx="22" cy="47" r="6" fill="#ffffff" opacity="0.95"/>
+      <circle cx="0" cy="10" r="11" fill="#ffd9b3"/>
+      <path d="M-11,8 Q-12,-5 0,-7 Q12,-5 11,8 Z" fill="#3b9fff"/>
+      <rect x="-12" y="6" width="24" height="4" fill="#2d7ac4" rx="1"/>
+      <circle cx="0" cy="-8" r="3" fill="#ffffff"/>
+      <circle cx="-3" cy="10" r="1" fill="#1a1a1a"/>
+      <circle cx="3" cy="10" r="1" fill="#1a1a1a"/>
+      <circle cx="-5" cy="13" r="1.5" fill="#ff9999" opacity="0.6"/>
+      <circle cx="5" cy="13" r="1.5" fill="#ff9999" opacity="0.6"/>
+      <path d="M-3,15 Q0,17 3,15" stroke="#1a1a1a" stroke-width="0.8" fill="none" stroke-linecap="round"/>
+      <path d="M-10,18 Q0,22 10,18 L9,24 Q0,26 -9,24 Z" fill="#ffd700"/>
+      <circle class="breath" cx="8" cy="14" r="2" fill="#ffffff" opacity="0"/>
+    </g>
+    
+    <g transform="translate(780, 280)">
+      <ellipse cx="0" cy="55" rx="30" ry="3" fill="#000" opacity="0.15"/>
+      <path d="M-25,50 L25,50 L28,55 L-28,55 Z" fill="#8b3a2a"/>
+      <path d="M-28,55 Q-30,58 -25,58 L25,58 Q30,58 28,55" stroke="#5a2d1a" stroke-width="1.5" fill="none"/>
+      <path d="M-25,50 Q-35,40 -40,35" stroke="#d4a574" stroke-width="1.5" fill="none"/>
+      <path d="M-10,20 Q-12,45 -8,48 L8,48 Q12,45 10,20 Q5,15 0,15 Q-5,15 -10,20 Z" fill="#3bff6e"/>
+      <path d="M-10,25 Q-20,30 -25,40" stroke="#3bff6e" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M10,25 Q15,30 12,40" stroke="#3bff6e" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <circle cx="-25" cy="42" r="3.5" fill="#ff3b3b"/>
+      <circle cx="12" cy="42" r="3.5" fill="#ff3b3b"/>
+      <circle cx="0" cy="8" r="10" fill="#ffd9b3"/>
+      <path d="M-10,6 Q-11,-5 0,-7 Q11,-5 10,6 Z" fill="#ff3b3b"/>
+      <rect x="-11" y="4" width="22" height="4" fill="#c42d2d" rx="1"/>
+      <circle cx="0" cy="-8" r="3" fill="#ffffff"/>
+      <circle cx="-3" cy="8" r="1" fill="#1a1a1a"/>
+      <circle cx="3" cy="8" r="1" fill="#1a1a1a"/>
+      <circle cx="-5" cy="11" r="1.5" fill="#ff9999" opacity="0.6"/>
+      <circle cx="5" cy="11" r="1.5" fill="#ff9999" opacity="0.6"/>
+      <path d="M-3,13 Q0,15 3,13" stroke="#1a1a1a" stroke-width="0.8" fill="none" stroke-linecap="round"/>
+      <path d="M-9,16 Q0,19 9,16 L15,22 Q10,24 5,22 Z" fill="#ffd700"/>
+    </g>
+    
+    <g transform="translate(1000, 200)">
+      <circle class="lamp-glow" cx="0" cy="20" r="60" fill="url(#lampLight)"/>
+      <rect x="-2" y="20" width="4" height="110" fill="#2d2d2d"/>
+      <rect x="-8" y="125" width="16" height="5" fill="#1a1a1a"/>
+      <path d="M-10,10 L10,10 L8,25 L-8,25 Z" fill="#2d2d2d"/>
+      <rect x="-8" y="12" width="16" height="11" fill="#fff4b8" opacity="0.9"/>
+      <path d="M-10,10 L10,10 L8,8 L-8,8 Z" fill="#1a1a1a"/>
+      <ellipse cx="0" cy="8" rx="11" ry="2" fill="#ffffff"/>
+      <rect x="-12" y="8" width="24" height="2" fill="#1a1a1a"/>
+    </g>
+    
+    <ellipse cx="600" cy="340" rx="3" ry="1.5" fill="#9aa8d4" opacity="0.5"/>
+    <ellipse cx="615" cy="345" rx="3" ry="1.5" fill="#9aa8d4" opacity="0.5"/>
+    <ellipse cx="630" cy="342" rx="3" ry="1.5" fill="#9aa8d4" opacity="0.5"/>
+    <ellipse cx="645" cy="348" rx="3" ry="1.5" fill="#9aa8d4" opacity="0.5"/>
+    
+    <ellipse cx="100" cy="380" rx="80" ry="15" fill="#ffffff"/>
+    <ellipse cx="1100" cy="385" rx="100" ry="18" fill="#ffffff"/>
+    <ellipse cx="600" cy="390" rx="120" ry="12" fill="#ffffff" opacity="0.7"/>
+  </svg>
+</div>
+
+<footer>
+  <p>Сделано с ❤️ в новогоднюю ночь · 2026 → 2027</p>
+</footer>
+
+<script>
+  const starsContainer = document.getElementById('stars');
+  for (let i = 0; i < 80; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    const size = Math.random() * 2 + 1;
+    star.style.width = size + 'px';
+    star.style.height = size + 'px';
+    star.style.left = Math.random() * 100 + '%';
+    star.style.top = Math.random() * 100 + '%';
+    star.style.animationDelay = Math.random() * 3 + 's';
+    starsContainer.appendChild(star);
+  }
+  
+  const garland = document.querySelector('.garland');
+  const bulbCount = Math.floor(window.innerWidth / 40);
+  for (let i = 0; i < bulbCount; i++) {
+    const bulb = document.createElement('div');
+    bulb.className = 'bulb';
+    garland.appendChild(bulb);
+  }
+  
+  const snowCanvas = document.getElementById('snow');
+  const snowCtx = snowCanvas.getContext('2d');
+  const fwCanvas = document.getElementById('fireworks');
+  const fwCtx = fwCanvas.getContext('2d');
+  let W, H;
+  function resizeAll() {
+    W = snowCanvas.width = fwCanvas.width = window.innerWidth;
+    H = snowCanvas.height = fwCanvas.height = window.innerHeight;
+  }
+  resizeAll();
+  window.addEventListener('resize', resizeAll);
+  
+  const flakes = [];
+  for (let i = 0; i < 120; i++) {
+    flakes.push({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      r: Math.random() * 3 + 1,
+      d: Math.random() * 1 + 0.5,
+      sway: Math.random() * 2 - 1
+    });
+  }
+  
+  function drawSnow() {
+    snowCtx.clearRect(0, 0, W, H);
+    snowCtx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+    snowCtx.beginPath();
+    flakes.forEach(f => {
+      snowCtx.moveTo(f.x, f.y);
+      snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+    });
+    snowCtx.fill();
+    flakes.forEach(f => {
+      f.y += f.d;
+      f.x += Math.sin(f.y / 30) * 0.5 * f.sway;
+      if (f.y > H) { f.y = -5; f.x = Math.random() * W; }
+    });
+    requestAnimationFrame(drawSnow);
+  }
+  drawSnow();
+  
+  const fireworks = [];
+  const particles = [];
+  
+  class Rocket {
+    constructor(x, targetY, color) {
+      this.x = x; this.y = H; this.targetY = targetY;
+      this.color = color; this.vy = -(Math.random() * 3 + 10);
+      this.trail = []; this.alive = true;
+    }
+    update() {
+      this.trail.push({ x: this.x, y: this.y, alpha: 1 });
+      if (this.trail.length > 8) this.trail.shift();
+      this.trail.forEach(t => t.alpha *= 0.85);
+      this.y += this.vy; this.vy += 0.12;
+      if (this.y <= this.targetY || this.vy >= 0) {
+        this.explode(); this.alive = false;
+      }
+    }
+    draw() {
+      this.trail.forEach(t => {
+        fwCtx.beginPath();
+        fwCtx.arc(t.x, t.y, 2, 0, Math.PI * 2);
+        fwCtx.fillStyle = `hsla(${this.color}, 100%, 70%, ${t.alpha})`;
+        fwCtx.fill();
+      });
+      fwCtx.beginPath();
+      fwCtx.arc(this.x, this.y, 3, 0, Math.PI * 2);
+      fwCtx.fillStyle = `hsl(${this.color}, 100%, 85%)`;
+      fwCtx.shadowColor = `hsl(${this.color}, 100%, 60%)`;
+      fwCtx.shadowBlur = 15;
+      fwCtx.fill();
+      fwCtx.shadowBlur = 0;
+    }
+    explode() {
+      const type = Math.random();
+      const count = 80 + Math.floor(Math.random() * 40);
+      if (type < 0.4) {
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + Math.random() * 0.1;
+          const speed = Math.random() * 4 + 3;
+          particles.push(new Particle(this.x, this.y, angle, speed, this.color));
+        }
+      } else if (type < 0.7) {
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count;
+          particles.push(new Particle(this.x, this.y, angle, 5, this.color));
+          particles.push(new Particle(this.x, this.y, angle, 2.5, (this.color + 60) % 360));
+        }
+      } else {
+        for (let i = 0; i < count * 1.3; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = Math.random() * 6 + 2;
+          particles.push(new Particle(this.x, this.y, angle, speed, this.color, true));
+        }
+      }
+    }
+  }
+  
+  class Particle {
+    constructor(x, y, angle, speed, color, sparkle = false) {
+      this.x = x; this.y = y;
+      this.vx = Math.cos(angle) * speed;
+      this.vy = Math.sin(angle) * speed;
+      this.color = color; this.alpha = 1;
+      this.decay = Math.random() * 0.015 + 0.008;
+      this.gravity = 0.06;
+      this.size = Math.random() * 2 + 1.5;
+      this.sparkle = sparkle;
+      this.trail = [];
+    }
+    update() {
+      this.trail.push({ x: this.x, y: this.y, alpha: this.alpha });
+      if (this.trail.length > 5) this.trail.shift();
+      this.vx *= 0.98; this.vy *= 0.98;
+      this.vy += this.gravity;
+      this.x += this.vx; this.y += this.vy;
+      this.alpha -= this.decay;
+    }
+    draw() {
+      this.trail.forEach(t => {
+        fwCtx.beginPath();
+        fwCtx.arc(t.x, t.y, this.size * 0.6, 0, Math.PI * 2);
+        fwCtx.fillStyle = `hsla(${this.color}, 100%, 65%, ${t.alpha * 0.4})`;
+        fwCtx.fill();
+      });
+      let a = this.alpha;
+      if (this.sparkle && Math.random() < 0.3) a *= 0.3;
+      fwCtx.beginPath();
+      fwCtx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+      fwCtx.fillStyle = `hsla(${this.color}, 100%, 70%, ${a})`;
+      fwCtx.shadowColor = `hsl(${this.color}, 100%, 60%)`;
+      fwCtx.shadowBlur = 10;
+      fwCtx.fill();
+      fwCtx.shadowBlur = 0;
+    }
+  }
+  
+  function animateFireworks() {
+    fwCtx.globalCompositeOperation = 'destination-out';
+    fwCtx.fillStyle = 'rgba(0, 0, 0, 0.18)';
+    fwCtx.fillRect(0, 0, W, H);
+    fwCtx.globalCompositeOperation = 'lighter';
+    for (let i = fireworks.length - 1; i >= 0; i--) {
+      fireworks[i].update();
+      fireworks[i].draw();
+      if (!fireworks[i].alive) fireworks.splice(i, 1);
+    }
+    for (let i = particles.length - 1; i >= 0; i--) {
+      particles[i].update();
+      particles[i].draw();
+      if (particles[i].alpha <= 0) particles.splice(i, 1);
+    }
+    requestAnimationFrame(animateFireworks);
+  }
+  animateFireworks();
+  
+  function launchFireworks() {
+    const count = 8 + Math.floor(Math.random() * 5);
+    for (let i = 0; i < count; i++) {
+      setTimeout(() => {
+        const x = Math.random() * W * 0.8 + W * 0.1;
+        const targetY = Math.random() * H * 0.4 + H * 0.1;
+        const color = Math.floor(Math.random() * 360);
+        fireworks.push(new Rocket(x, targetY, color));
+      }, i * 250);
+    }
+  }
+  
+  const newYear = new Date('January 1, 2027 00:00:00').getTime();
+  function updateCountdown() {
+    const now = new Date().getTime();
+    const diff = newYear - now;
+    if (diff < 0) {
+      document.getElementById('countdown').innerHTML = '<h2 style="color:#ffd700">🎉 С Новым Годом! 🎉</h2>';
+      return;
+    }
+    const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const s = Math.floor((diff % (1000 * 60)) / 1000);
+    document.getElementById('days').textContent = String(d).padStart(2, '0');
+    document.getElementById('hours').textContent = String(h).padStart(2, '0');
+    document.getElementById('minutes').textContent = String(m).padStart(2, '0');
+    document.getElementById('seconds').textContent = String(s).padStart(2, '0');
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+</script>
+
+</body>
+</html>
